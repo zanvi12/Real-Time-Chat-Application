@@ -1,0 +1,123 @@
+/* Base styles for body and general structure */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #1A1615;
+  color: #F5F1ED;
+}
+
+/* Container that holds chat components (flex container) */
+.container {
+  display: flex;
+  flex-direction: column; /* On small screens, stack the elements vertically */
+  height: 100vh;
+}
+
+.chat-area {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+}
+
+.user-list {
+  background-color: #1A1615;
+  color: #F5F1ED;
+  padding: 1rem;
+  width: 100%;
+}
+
+.chat-box {
+  background-color: #F5F1ED;
+  color: #1A1615;
+  padding: 1rem;
+  flex-grow: 1;
+  overflow-y: scroll;
+}
+
+.message-input {
+  display: flex;
+  padding: 1rem;
+  background-color: #1A1615;
+}
+
+button {
+  background-color: #734C3F;
+  color: #F5F1ED;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #6E3D34;
+}
+
+input {
+  flex-grow: 1;
+  padding: 0.5rem;
+  border-radius: 5px;
+  margin-left: 1rem;
+  border: none;
+  outline: none;
+}
+
+input:focus {
+  border: 2px solid #734C3F;
+}
+
+/* Small screens (Mobile-first design) */
+@media (max-width: 640px) {
+  .container {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  
+  .user-list {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+  
+  .chat-box {
+    font-size: 1rem;
+    padding: 0.5rem;
+  }
+
+  .message-input {
+    padding: 0.5rem;
+  }
+}
+
+/* Medium screens (Tablets) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .container {
+    flex-direction: row;
+    padding: 2rem;
+  }
+  
+  .user-list {
+    width: 25%;
+    margin-right: 1rem;
+  }
+
+  .chat-box {
+    font-size: 1.25rem;
+  }
+}
+
+/* Large screens (Desktops) */
+@media (min-width: 1025px) {
+  .container {
+    flex-direction: row;
+    padding: 3rem;
+  }
+  
+  .user-list {
+    width: 20%;
+    margin-right: 2rem;
+  }
+
+  .chat-box {
+    font-size: 1.5rem;
+  }
+}
